@@ -3,231 +3,172 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
-<title>Koid – Política de Privacidade / Privacy Policy / Política de Privacidad</title>
-<!--
-  PARA TROCAR O NOME DO APP: use "Localizar e substituir" por "Koid".
-  Ele aparece só no <title>, no cabeçalho e na introdução de cada idioma.
--->
+<title>Koid · Política de Privacidade / Privacy Policy / Política de Privacidad</title>
+<meta name="description" content="Política de privacidade do app Koid para Android.">
+<link rel="icon" href="img/koid-K-preto.svg" type="image/svg+xml">
 <style>
-  :root{
-    --bg:#0A0A0A; --text:#E8E6E3; --muted:#9A9792; --line:#26262A; --accent:#C9B98A; --chip:#161618;
-  }
-  *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
-  body{
-    margin:0; background:var(--bg); color:var(--text);
-    font:17px/1.65 Georgia,"Iowan Old Style","Times New Roman",serif;
-  }
-  .lang-radio{position:absolute; opacity:0; pointer-events:none}
-  nav{
-    position:sticky; top:0; z-index:5; background:rgba(10,10,10,.94);
-    border-bottom:1px solid var(--line); padding:10px 16px;
-    display:flex; gap:8px; justify-content:center;
-  }
-  nav label{
-    font:600 14px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-    padding:10px 16px; border:1px solid var(--line); border-radius:999px;
-    background:var(--chip); color:var(--muted); cursor:pointer; min-height:40px;
-    display:inline-flex; align-items:center;
-  }
-  #l-pt:checked ~ nav label[for=l-pt],
-  #l-en:checked ~ nav label[for=l-en],
-  #l-es:checked ~ nav label[for=l-es]{background:var(--accent); border-color:var(--accent); color:#0A0A0A}
-  #l-pt:focus-visible ~ nav label[for=l-pt],
-  #l-en:focus-visible ~ nav label[for=l-en],
-  #l-es:focus-visible ~ nav label[for=l-es]{outline:2px solid #fff; outline-offset:2px}
-  main{max-width:680px; margin:0 auto; padding:32px 20px 64px}
-  article{display:none}
-  #l-pt:checked ~ main .pt,
-  #l-en:checked ~ main .en,
-  #l-es:checked ~ main .es{display:block}
-  h1{font-size:2rem; line-height:1.2; margin:0 0 6px; font-weight:700}
-  .meta{color:var(--muted); font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; margin:0 0 20px}
-  .lead{border-left:3px solid var(--accent); padding-left:14px; margin:0 0 8px}
-  h2{
-    font:600 1.1rem/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-    margin:34px 0 8px; padding-top:22px; border-top:1px solid var(--line);
-  }
-  p{margin:0 0 12px}
-  ul{margin:0 0 12px; padding-left:1.2em}
-  li{margin-bottom:8px}
-  a{color:var(--accent); text-underline-offset:3px; overflow-wrap:anywhere}
-  a:focus-visible{outline:2px solid #fff; outline-offset:2px}
-  strong{font-weight:700}
-  footer{max-width:680px; margin:0 auto; padding:0 20px 40px; color:var(--muted); font:13px/1.5 system-ui,sans-serif}
+@font-face{font-family:Barlow;src:url(fontes/BarlowSemiCondensed-Regular.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:Barlow;src:url(fontes/BarlowSemiCondensed-Medium.ttf);font-weight:500;font-display:swap}
+@font-face{font-family:Barlow;src:url(fontes/BarlowSemiCondensed-SemiBold.ttf);font-weight:600;font-display:swap}
+@font-face{font-family:Barlow;src:url(fontes/BarlowSemiCondensed-Bold.ttf);font-weight:700;font-display:swap}
+@font-face{font-family:Barlow;src:url(fontes/BarlowSemiCondensed-ExtraBold.ttf);font-weight:800;font-display:swap}
+@font-face{font-family:Visor;src:url(fontes/ChakraPetch-Bold.ttf);font-weight:700;font-display:swap}
+:root{--ciano:#29D9E8;--ciano-t:#0B8999;--tinta:#04262A;--preto:#0D0F13;--fundo:#07080A;--branco:#F4F6F8;--texto-esc:#EDEFF3;--cinza:#5D6470;--cinza-esc:#9AA0AC;--linha:#DADEE4}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--branco);color:var(--preto);font:500 19px/1.6 Barlow,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--ciano-t);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--preto)}
+.bar{position:sticky;top:0;z-index:5;background:rgba(244,246,248,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--linha)}
+.bar .in{max-width:1080px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.bar img{height:26px;display:block}
+.langs{display:flex;gap:6px;background:#E7EAEE;padding:4px;border-radius:999px}
+.langs button{font:600 15px Barlow,sans-serif;border:0;background:transparent;color:var(--preto);padding:7px 14px;border-radius:999px;cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--preto);color:#fff}
+.langs button:hover{box-shadow:inset 0 -2px 0 var(--ciano)}
+main{max-width:1080px;margin:0 auto;padding:0 24px}
+.lang{display:none}.lang.on{display:block}
+.hero{padding:72px 0 40px;border-bottom:1px solid var(--linha)}
+.eyebrow{margin:0 0 18px;font:600 14px Barlow;letter-spacing:.08em;text-transform:uppercase;color:var(--cinza)}
+.eyebrow span{color:var(--ciano-t)}
+h1{margin:0;font-weight:800;font-size:clamp(44px,7vw,84px);line-height:.98;letter-spacing:-.01em}
+.meta{margin:18px 0 0;color:var(--cinza);font-weight:500}
+.resumo{margin:40px 0;background:var(--preto);color:var(--texto-esc);border-radius:8px;padding:28px 32px}
+.resumo h3{margin:0 0 14px;font:700 15px Barlow;letter-spacing:.08em;text-transform:uppercase;color:var(--ciano)}
+.resumo ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.resumo li{display:flex;flex-direction:column;gap:6px;border-top:2px solid #2B303A;padding-top:14px}
+.resumo .k{font-weight:800;font-size:21px;color:#fff}
+.resumo li span:last-child{color:var(--cinza-esc);font-size:17px;line-height:1.5}
+.toc{margin:0 0 24px}
+.toc h3{margin:0 0 10px;font:700 15px Barlow;letter-spacing:.08em;text-transform:uppercase;color:var(--cinza)}
+.toc ol{list-style:none;margin:0;padding:0;columns:3;column-gap:28px}
+.toc li{break-inside:avoid}
+.toc a{display:flex;gap:10px;padding:5px 0;color:var(--preto);text-decoration:none;font-weight:600;font-size:17px}
+.toc a:hover{color:var(--ciano-t)}
+.n{font-family:Visor,monospace;font-weight:700;color:var(--ciano-t)}
+section{display:grid;grid-template-columns:72px 1fr;gap:8px;padding:40px 0;border-top:1px solid var(--linha);scroll-margin-top:70px}
+section>.n{font-size:22px;padding-top:6px}
+h2{margin:0 0 12px;font-weight:800;font-size:32px;line-height:1.15}
+section p{margin:0 0 14px;max-width:68ch}
+section p:last-child{margin-bottom:0}
+h4{margin:0 0 8px;font-weight:700;font-size:18px}
+.tab2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}
+.tab2>div{background:#fff;border:1px solid var(--linha);border-radius:8px;padding:20px 22px}
+.tab2>div:last-child h4{color:var(--ciano-t)}
+.tab2 ul{margin:0;padding-left:20px}.tab2 li{margin:4px 0;font-size:17px}
+dl{margin:0;display:grid;grid-template-columns:220px 1fr;gap:12px 24px;max-width:860px}
+dt{font-weight:700}dd{margin:0}
+footer{margin-top:56px;background:var(--fundo);color:var(--texto-esc)}
+footer .in{max-width:1080px;margin:0 auto;padding:56px 24px 40px}
+footer img{width:min(560px,80%);display:block;margin-bottom:28px}
+footer p{margin:0;color:var(--cinza-esc)}footer a{color:var(--ciano)}
+@media (max-width:760px){
+ body{font-size:18px}
+ .hero{padding:48px 0 32px}
+ .resumo{padding:24px} .resumo ul{grid-template-columns:1fr;gap:16px}
+ .toc ol{columns:1}
+ section{grid-template-columns:1fr;gap:4px;padding:32px 0}
+ h2{font-size:27px}
+ .tab2{grid-template-columns:1fr}
+ dl{grid-template-columns:1fr;gap:4px} dd{margin-bottom:12px}
+ .langs button{padding:6px 10px;font-size:14px}
+ .bar img{height:20px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-
-<input class="lang-radio" type="radio" name="lang" id="l-pt" checked aria-label="Português">
-<input class="lang-radio" type="radio" name="lang" id="l-en" aria-label="English">
-<input class="lang-radio" type="radio" name="lang" id="l-es" aria-label="Español">
-
-<nav aria-label="Idioma / Language / Idioma">
-  <label for="l-pt">Português</label>
-  <label for="l-en">English</label>
-  <label for="l-es">Español</label>
-</nav>
-
-<main>
-
-<!-- ===================== PORTUGUÊS ===================== -->
-<article class="pt" lang="pt-BR">
-  <h1>Política de Privacidade</h1>
-  <p class="meta">Koid para Android. Vigência: 8 de novembro de 2026.</p>
-  <p class="lead">Em resumo: tudo o que você cria no Koid fica só no seu aparelho. O app não tem anúncios, rastreamento nem cadastro, e não vende nem compartilha seus dados.</p>
-
-  <h2>1. Quem é o responsável</h2>
-  <p>O app é mantido por Manoel Moraldo de Macedo, que é o controlador dos dados conforme a Lei Geral de Proteção de Dados (LGPD, Lei 13.709/2018). Contato: <a href="mailto:koid.support@gmail.com">koid.support@gmail.com</a>.</p>
-
-  <h2>2. Seus dados ficam no seu aparelho</h2>
-  <p>Live Sets, timbres importados, gravações e configurações são guardados somente no seu celular ou tablet. Nada disso é enviado para servidores do desenvolvedor.</p>
-
-  <h2>3. O que o app não faz</h2>
-  <p>Não tem anúncios, não usa ferramentas de análise ou estatística, não faz rastreamento e não vende nem compartilha dados. Também não pede nome, e-mail, conta ou cadastro.</p>
-
-  <h2>4. Permissões e para que servem</h2>
-  <ul>
-    <li><strong>Bluetooth</strong> (e Localização, apenas em versões antigas do Android): para conectar teclados e controladores MIDI sem fio. Nessas versões, o sistema exige a permissão de Localização para procurar aparelhos Bluetooth. O app não usa nem guarda sua localização.</li>
-    <li><strong>Internet / rede Wi-Fi local:</strong> para o recurso “controle remoto”, em que outro celular ou tablet na mesma rede Wi-Fi controla o app pelo navegador. A comunicação fica dentro da rede local.</li>
-    <li><strong>Notificações e execução em segundo plano:</strong> para manter o som tocando com a tela apagada durante o uso no palco.</li>
-    <li><strong>Vibração:</strong> para dar resposta tátil nos botões.</li>
-    <li><strong>Acesso a arquivos:</strong> somente aos arquivos que você mesmo escolhe importar ou exportar.</li>
-  </ul>
-
-  <h2>5. Compras</h2>
-  <p>O app tem versão gratuita e a versão completa (“Pro”), liberada por assinatura mensal ou anual ou por um pagamento único vitalício, feitos pelo sistema de pagamentos do Google Play. Assinaturas renovam automaticamente e podem ser canceladas a qualquer momento na Google Play. O desenvolvedor não recebe nem guarda dados de cartão ou de pagamento. Isso é tratado pelo Google, conforme a <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">política de privacidade do Google</a>.</p>
-
-  <h2>6. Teste diário da versão completa</h2>
-  <p>O tempo de teste gratuito por dia é contado no próprio aparelho. Nada sobre esse uso é enviado para servidores.</p>
-
-  <h2>7. Verificação da compra</h2>
-  <p>Para confirmar que a compra é legítima, o app pode usar serviços do Google Play, como a verificação de compra e a verificação de integridade do app.</p>
-
-  <h2>8. Seus direitos (LGPD)</h2>
-  <p>Você pode pedir acesso, correção ou exclusão dos seus dados pessoais. Como quase tudo fica só no seu aparelho, você mesmo controla esses dados. Para qualquer pedido, escreva para <a href="mailto:koid.support@gmail.com">koid.support@gmail.com</a>.</p>
-
-  <h2>9. Como apagar seus dados</h2>
-  <p>Desinstale o app ou limpe os dados dele nas configurações do Android. Isso apaga tudo o que fica no aparelho.</p>
-
-  <h2>10. Crianças</h2>
-  <p>O app não é direcionado a menores de 13 anos e não coleta dados de crianças conscientemente.</p>
-
-  <h2>11. Segurança</h2>
-  <p>Como os dados ficam no seu aparelho e o app coleta o mínimo possível, o risco é reduzido. Mesmo assim, a segurança também depende de você: mantenha seu aparelho atualizado e use o controle remoto apenas em redes Wi-Fi em que você confia.</p>
-
-  <h2>12. Alterações nesta política</h2>
-  <p>Podemos atualizar esta política. Quando isso acontecer, a data de vigência no topo será atualizada.</p>
-
-  <h2>13. Contato</h2>
-  <p>Dúvidas ou pedidos: <a href="mailto:koid.support@gmail.com">koid.support@gmail.com</a>.</p>
-</article>
-
-<!-- ===================== ENGLISH ===================== -->
-<article class="en" lang="en">
-  <h1>Privacy Policy</h1>
-  <p class="meta">Koid for Android. Effective date: November 8, 2026.</p>
-  <p class="lead">In short: everything you create in Koid stays on your device only. The app has no ads, no tracking and no sign-up, and it does not sell or share your data.</p>
-
-  <h2>1. Who is responsible</h2>
-  <p>The app is maintained by Manoel Moraldo de Macedo, the data controller under Brazil’s General Data Protection Law (LGPD, Law 13.709/2018). Contact: <a href="mailto:koid.support@gmail.com">koid.support@gmail.com</a>.</p>
-
-  <h2>2. Your data stays on your device</h2>
-  <p>Live Sets, imported sounds, recordings and settings are stored only on your phone or tablet. None of it is sent to the developer’s servers.</p>
-
-  <h2>3. What the app does not do</h2>
-  <p>It has no ads, uses no analytics or statistics tools, does no tracking, and does not sell or share data. It also does not ask for your name, email, account or registration.</p>
-
-  <h2>4. Permissions and what they are for</h2>
-  <ul>
-    <li><strong>Bluetooth</strong> (and Location, only on older Android versions): to connect wireless MIDI keyboards and controllers. On those versions, Android requires the Location permission to scan for Bluetooth devices. The app does not use or store your location.</li>
-    <li><strong>Internet / local Wi-Fi network:</strong> for the “remote control” feature, where another phone or tablet on the same Wi-Fi network controls the app through a browser. The communication stays inside the local network.</li>
-    <li><strong>Notifications and background execution:</strong> to keep the sound playing with the screen off while you perform on stage.</li>
-    <li><strong>Vibration:</strong> for haptic feedback on buttons.</li>
-    <li><strong>File access:</strong> only to files that you choose to import or export.</li>
-  </ul>
-
-  <h2>5. Purchases</h2>
-  <p>The app has a free version and a full version (“Pro”), unlocked by a monthly or yearly subscription or by a one-time lifetime payment, made through Google Play’s payment system. Subscriptions renew automatically and can be canceled at any time on Google Play. The developer does not receive or store card or payment data. Google handles it under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google’s Privacy Policy</a>.</p>
-
-  <h2>6. Daily trial of the full version</h2>
-  <p>The free daily trial time is counted on the device itself. Nothing about this usage is sent to any server.</p>
-
-  <h2>7. Purchase verification</h2>
-  <p>To confirm that a purchase is legitimate, the app may use Google Play services, such as purchase verification and app integrity verification.</p>
-
-  <h2>8. Your rights (LGPD)</h2>
-  <p>You may request access to, correction of, or deletion of your personal data. Since almost everything stays on your device, you control that data yourself. For any request, write to <a href="mailto:koid.support@gmail.com">koid.support@gmail.com</a>.</p>
-
-  <h2>9. How to delete your data</h2>
-  <p>Uninstall the app or clear its data in Android settings. This erases everything stored on your device.</p>
-
-  <h2>10. Children</h2>
-  <p>The app is not directed to children under 13 and does not knowingly collect data from children.</p>
-
-  <h2>11. Security</h2>
-  <p>Because your data stays on your device and the app collects as little as possible, risk is reduced. Security also depends on you, though: keep your device up to date and use the remote control only on Wi-Fi networks you trust.</p>
-
-  <h2>12. Changes to this policy</h2>
-  <p>We may update this policy. When that happens, the effective date at the top will be updated.</p>
-
-  <h2>13. Contact</h2>
-  <p>Questions or requests: <a href="mailto:koid.support@gmail.com">koid.support@gmail.com</a>.</p>
-</article>
-
-<!-- ===================== ESPAÑOL ===================== -->
-<article class="es" lang="es">
-  <h1>Política de Privacidad</h1>
-  <p class="meta">Koid para Android. Vigencia: 8 de noviembre de 2026.</p>
-  <p class="lead">En resumen: todo lo que creas en Koid se queda solo en tu dispositivo. La app no tiene anuncios, rastreo ni registro, y no vende ni comparte tus datos.</p>
-
-  <h2>1. Quién es el responsable</h2>
-  <p>La app es mantenida por Manoel Moraldo de Macedo, responsable del tratamiento de los datos según la Ley General de Protección de Datos de Brasil (LGPD, Ley 13.709/2018). Contacto: <a href="mailto:koid.support@gmail.com">koid.support@gmail.com</a>.</p>
-
-  <h2>2. Tus datos se quedan en tu dispositivo</h2>
-  <p>Los Live Sets, los sonidos importados, las grabaciones y los ajustes se guardan únicamente en tu teléfono o tableta. Nada de eso se envía a servidores del desarrollador.</p>
-
-  <h2>3. Lo que la app no hace</h2>
-  <p>No tiene anuncios, no usa herramientas de análisis o estadísticas, no hace rastreo y no vende ni comparte datos. Tampoco pide nombre, correo, cuenta ni registro.</p>
-
-  <h2>4. Permisos y para qué sirven</h2>
-  <ul>
-    <li><strong>Bluetooth</strong> (y Ubicación, solo en versiones antiguas de Android): para conectar teclados y controladores MIDI inalámbricos. En esas versiones, Android exige el permiso de Ubicación para buscar dispositivos Bluetooth. La app no usa ni guarda tu ubicación.</li>
-    <li><strong>Internet / red Wi-Fi local:</strong> para la función de “control remoto”, en la que otro teléfono o tableta en la misma red Wi-Fi controla la app desde el navegador. La comunicación se queda dentro de la red local.</li>
-    <li><strong>Notificaciones y ejecución en segundo plano:</strong> para mantener el sonido con la pantalla apagada durante el uso en el escenario.</li>
-    <li><strong>Vibración:</strong> para dar respuesta táctil en los botones.</li>
-    <li><strong>Acceso a archivos:</strong> solo a los archivos que tú eliges importar o exportar.</li>
-  </ul>
-
-  <h2>5. Compras</h2>
-  <p>La app tiene una versión gratuita y una versión completa (“Pro”), que se desbloquea con una suscripción mensual o anual o con un pago único de por vida, realizados mediante el sistema de pagos de Google Play. Las suscripciones se renuevan automáticamente y se pueden cancelar en cualquier momento en Google Play. El desarrollador no recibe ni guarda datos de tarjeta o de pago. Esto lo gestiona Google, según la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">política de privacidad de Google</a>.</p>
-
-  <h2>6. Prueba diaria de la versión completa</h2>
-  <p>El tiempo de prueba gratuita por día se cuenta en el propio dispositivo. Nada sobre ese uso se envía a servidores.</p>
-
-  <h2>7. Verificación de la compra</h2>
-  <p>Para confirmar que la compra es legítima, la app puede usar servicios de Google Play, como la verificación de compra y la verificación de integridad de la app.</p>
-
-  <h2>8. Tus derechos (LGPD)</h2>
-  <p>Puedes solicitar acceso, corrección o eliminación de tus datos personales. Como casi todo se queda solo en tu dispositivo, tú mismo controlas esos datos. Para cualquier solicitud, escribe a <a href="mailto:koid.support@gmail.com">koid.support@gmail.com</a>.</p>
-
-  <h2>9. Cómo borrar tus datos</h2>
-  <p>Desinstala la app o borra sus datos en los ajustes de Android. Eso elimina todo lo que está guardado en el dispositivo.</p>
-
-  <h2>10. Niños</h2>
-  <p>La app no está dirigida a menores de 13 años y no recopila datos de niños de forma consciente.</p>
-
-  <h2>11. Seguridad</h2>
-  <p>Como tus datos se quedan en tu dispositivo y la app recopila lo mínimo posible, el riesgo se reduce. Aun así, la seguridad también depende de ti: mantén tu dispositivo actualizado y usa el control remoto solo en redes Wi-Fi de confianza.</p>
-
-  <h2>12. Cambios en esta política</h2>
-  <p>Podemos actualizar esta política. Cuando ocurra, se actualizará la fecha de vigencia que aparece arriba.</p>
-
-  <h2>13. Contacto</h2>
-  <p>Dudas o solicitudes: <a href="mailto:koid.support@gmail.com">koid.support@gmail.com</a>.</p>
-</article>
-
-</main>
+<div class="bar"><div class="in"><img src="img/koid-assinatura-preto.svg" alt="KOID"><div class="langs" role="group" aria-label="Idioma / Language"><button type="button" data-set="pt">Português</button><button type="button" data-set="en">English</button><button type="button" data-set="es">Español</button></div></div></div>
+<main><article class="lang" lang="pt" data-lang="pt">
+<header class="hero"><p class="eyebrow"><span>Koid</span> · Política de Privacidade</p><h1>Política de Privacidade</h1><p class="meta">Koid para Android · Vigência: 11 de dezembro de 2026</p></header>
+<aside class="resumo"><h3>Em resumo</h3><ul><li><span class="k">Fica no seu aparelho</span><span>Live Sets, timbres, gravações e ajustes. Nada disso sai do celular.</span></li><li><span class="k">Vai para o suporte</span><span>Só relatórios técnicos quando o app falha. Sem nada pessoal, e você pode desligar.</span></li><li><span class="k">Nunca</span><span>Anúncios, rastreamento, cadastro, venda ou compartilhamento de dados.</span></li></ul></aside>
+<nav class="toc"><h3>Nesta página</h3><ol><li><a href="#pt-1"><span class="n">01</span>Quem é o responsável</a></li><li><a href="#pt-2"><span class="n">02</span>Seus dados ficam no seu aparelho</a></li><li><a href="#pt-3"><span class="n">03</span>Relatórios de problemas</a></li><li><a href="#pt-4"><span class="n">04</span>O que o app não faz</a></li><li><a href="#pt-5"><span class="n">05</span>Permissões e para que servem</a></li><li><a href="#pt-6"><span class="n">06</span>Compras</a></li><li><a href="#pt-7"><span class="n">07</span>Teste diário da versão completa</a></li><li><a href="#pt-8"><span class="n">08</span>Seus direitos (LGPD)</a></li><li><a href="#pt-9"><span class="n">09</span>Como apagar seus dados</a></li><li><a href="#pt-10"><span class="n">10</span>Crianças</a></li><li><a href="#pt-11"><span class="n">11</span>Segurança</a></li><li><a href="#pt-12"><span class="n">12</span>Alterações nesta política</a></li><li><a href="#pt-13"><span class="n">13</span>Contato</a></li></ol></nav>
+<section id="pt-1"><div class="n">01</div><div><h2>Quem é o responsável</h2><p>O app é mantido por Manoel Moraldo de Macedo, controlador dos dados conforme a Lei Geral de Proteção de Dados (LGPD, Lei 13.709/2018). Contato: <a href="mailto:koid.support@gmail.com">koid.support@gmail.com</a>.</p></div></section><section id="pt-2"><div class="n">02</div><div><h2>Seus dados ficam no seu aparelho</h2><p>Live Sets, timbres importados, gravações e configurações são guardados somente no seu celular ou tablet. Nada disso é enviado ao desenvolvedor.</p></div></section><section id="pt-3"><div class="n">03</div><div><h2>Relatórios de problemas</h2><p>Quando o app detecta uma falha (um estalo no áudio, um erro, uma nota presa ou um fechamento inesperado), ele pode enviar sozinho um relatório técnico ao suporte. Isso serve só para encontrar e corrigir o problema.</p>
+<p>O envio acontece apenas em momentos em que você não está tocando: ao abrir o app, quando ele vai para o segundo plano ou em telas como Configurações. Nunca no meio de uma música.</p>
+<div class="tab2"><div><h4>O relatório contém</h4><ul>
+<li>modelo do aparelho, versão do Android e do app;</li>
+<li>o estado do app naquele momento: Live Set, timbres, volumes e ajustes;</li>
+<li>nomes dos teclados MIDI conectados;</li>
+<li>medições de desempenho do áudio e os registros técnicos do próprio app;</li>
+<li>um número aleatório da instalação, que agrupa relatórios do mesmo aparelho e não identifica você.</li></ul></div>
+<div><h4>O relatório não contém</h4><ul>
+<li>nome, e-mail, telefone ou conta;</li>
+<li>contatos, localização ou fotos;</li>
+<li>seus arquivos de áudio e gravações;</li>
+<li>o que você toca.</li></ul></div></div>
+<p>Os relatórios ficam guardados num servidor da Cloudflare, que presta o serviço de hospedagem e pode estar fora do Brasil. Eles não são compartilhados com mais ninguém e são apagados automaticamente em até 12 meses.</p>
+<p><strong>Para desligar:</strong> Configurações › Desempenho › “Enviar relatórios de problemas”. No mesmo lugar, o botão “Enviar relatório ao suporte” manda um relatório quando você quiser e mostra um código (por exemplo, K-1F) para você citar ao falar com o suporte.</p></div></section><section id="pt-4"><div class="n">04</div><div><h2>O que o app não faz</h2><p>Não tem anúncios, não usa ferramentas de análise ou estatística de terceiros, não faz rastreamento e não vende nem compartilha dados. Também não pede nome, e-mail, conta ou cadastro.</p></div></section><section id="pt-5"><div class="n">05</div><div><h2>Permissões e para que servem</h2><dl>
+<dt>Bluetooth</dt><dd>Para conectar teclados e controladores MIDI sem fio. Em versões antigas do Android, o sistema também exige a permissão de Localização para procurar aparelhos Bluetooth. O app não usa nem guarda sua localização.</dd>
+<dt>Internet e rede Wi-Fi local</dt><dd>Para o controle remoto (outro celular ou tablet na mesma rede Wi-Fi controla o app; a comunicação fica dentro da rede local) e para enviar os relatórios de problemas.</dd>
+<dt>Notificações e segundo plano</dt><dd>Para manter o som tocando com a tela apagada durante o uso no palco.</dd>
+<dt>Vibração</dt><dd>Para dar resposta tátil nos botões.</dd>
+<dt>Arquivos</dt><dd>Só os arquivos que você mesmo escolhe importar ou exportar.</dd></dl></div></section><section id="pt-6"><div class="n">06</div><div><h2>Compras</h2><p>O app tem versão gratuita e a versão completa (“Pro”), liberada por assinatura mensal ou anual ou por pagamento único vitalício, feitos pelo sistema de pagamentos do Google Play. Assinaturas renovam automaticamente e podem ser canceladas a qualquer momento na Google Play. O desenvolvedor não recebe nem guarda dados de cartão ou de pagamento. Isso é tratado pelo Google, conforme a <a href="https://policies.google.com/privacy">política de privacidade do Google</a>.</p><p>Para confirmar que a compra é legítima, o app pode usar serviços do Google Play, como a verificação de compra e de integridade do app.</p></div></section><section id="pt-7"><div class="n">07</div><div><h2>Teste diário da versão completa</h2><p>O tempo de teste gratuito por dia é contado no próprio aparelho. Nada sobre esse uso é enviado.</p></div></section><section id="pt-8"><div class="n">08</div><div><h2>Seus direitos (LGPD)</h2><p>Você pode pedir acesso, correção ou exclusão dos seus dados. O que fica no aparelho, você mesmo controla. Para pedir a exclusão de relatórios já enviados, escreva para <a href="mailto:koid.support@gmail.com">koid.support@gmail.com</a>; se tiver o código do relatório (K-…), informe-o.</p></div></section><section id="pt-9"><div class="n">09</div><div><h2>Como apagar seus dados</h2><p>Desinstale o app ou limpe os dados dele nas configurações do Android. Isso apaga tudo o que fica no aparelho, inclusive os relatórios que ainda não foram enviados.</p></div></section><section id="pt-10"><div class="n">10</div><div><h2>Crianças</h2><p>O app não é direcionado a menores de 13 anos e não coleta dados de crianças conscientemente.</p></div></section><section id="pt-11"><div class="n">11</div><div><h2>Segurança</h2><p>Os relatórios viajam criptografados (HTTPS) e só o desenvolvedor tem a chave para lê-los. Mantenha seu aparelho atualizado e use o controle remoto apenas em redes Wi-Fi em que você confia.</p></div></section><section id="pt-12"><div class="n">12</div><div><h2>Alterações nesta política</h2><p>Podemos atualizar esta política. Quando isso acontecer, a data de vigência no topo muda.</p></div></section><section id="pt-13"><div class="n">13</div><div><h2>Contato</h2><p>Dúvidas ou pedidos: <a href="mailto:koid.support@gmail.com">koid.support@gmail.com</a>.</p></div></section>
+</article><article class="lang" lang="en" data-lang="en">
+<header class="hero"><p class="eyebrow"><span>Koid</span> · Privacy Policy</p><h1>Privacy Policy</h1><p class="meta">Koid for Android · Effective: December 11, 2026</p></header>
+<aside class="resumo"><h3>In short</h3><ul><li><span class="k">Stays on your device</span><span>Live Sets, sounds, recordings and settings. None of it leaves your phone.</span></li><li><span class="k">Goes to support</span><span>Only technical reports when the app fails. Nothing personal, and you can turn it off.</span></li><li><span class="k">Never</span><span>Ads, tracking, sign-up, selling or sharing data.</span></li></ul></aside>
+<nav class="toc"><h3>On this page</h3><ol><li><a href="#en-1"><span class="n">01</span>Who is responsible</a></li><li><a href="#en-2"><span class="n">02</span>Your data stays on your device</a></li><li><a href="#en-3"><span class="n">03</span>Problem reports</a></li><li><a href="#en-4"><span class="n">04</span>What the app does not do</a></li><li><a href="#en-5"><span class="n">05</span>Permissions and what they are for</a></li><li><a href="#en-6"><span class="n">06</span>Purchases</a></li><li><a href="#en-7"><span class="n">07</span>Daily trial of the full version</a></li><li><a href="#en-8"><span class="n">08</span>Your rights (LGPD)</a></li><li><a href="#en-9"><span class="n">09</span>How to delete your data</a></li><li><a href="#en-10"><span class="n">10</span>Children</a></li><li><a href="#en-11"><span class="n">11</span>Security</a></li><li><a href="#en-12"><span class="n">12</span>Changes to this policy</a></li><li><a href="#en-13"><span class="n">13</span>Contact</a></li></ol></nav>
+<section id="en-1"><div class="n">01</div><div><h2>Who is responsible</h2><p>The app is maintained by Manoel Moraldo de Macedo, the data controller under Brazil’s General Data Protection Law (LGPD, Law 13.709/2018). Contact: <a href="mailto:koid.support@gmail.com">koid.support@gmail.com</a>.</p></div></section><section id="en-2"><div class="n">02</div><div><h2>Your data stays on your device</h2><p>Live Sets, imported sounds, recordings and settings are stored only on your phone or tablet. None of it is sent to the developer.</p></div></section><section id="en-3"><div class="n">03</div><div><h2>Problem reports</h2><p>When the app detects a failure (an audio click, an error, a stuck note or an unexpected close), it may send a technical report to support by itself. This is used only to find and fix the problem.</p>
+<p>Reports are sent only at moments when you are not playing: when the app opens, when it goes to the background, or on screens such as Settings. Never in the middle of a song.</p>
+<div class="tab2"><div><h4>The report contains</h4><ul>
+<li>device model, Android version and app version;</li>
+<li>the app’s state at that moment: Live Set, sounds, volumes and settings;</li>
+<li>names of connected MIDI keyboards;</li>
+<li>audio performance measurements and the app’s own technical logs;</li>
+<li>a random installation number, which groups reports from the same device and does not identify you.</li></ul></div>
+<div><h4>The report does not contain</h4><ul>
+<li>name, e-mail, phone number or account;</li>
+<li>contacts, location or photos;</li>
+<li>your audio files and recordings;</li>
+<li>what you play.</li></ul></div></div>
+<p>Reports are stored on a Cloudflare server, which provides the hosting and may be outside Brazil. They are not shared with anyone else and are deleted automatically within 12 months.</p>
+<p><strong>To turn it off:</strong> Settings › Performance › “Send problem reports”. In the same place, the “Send report to support” button sends a report whenever you want and shows a code (for example, K-1F) to mention when you contact support.</p></div></section><section id="en-4"><div class="n">04</div><div><h2>What the app does not do</h2><p>It has no ads, uses no third-party analytics or statistics tools, does no tracking, and does not sell or share data. It does not ask for your name, e-mail, account or registration.</p></div></section><section id="en-5"><div class="n">05</div><div><h2>Permissions and what they are for</h2><dl>
+<dt>Bluetooth</dt><dd>To connect wireless MIDI keyboards and controllers. On older Android versions, the system also requires the Location permission to scan for Bluetooth devices. The app does not use or store your location.</dd>
+<dt>Internet and local Wi-Fi</dt><dd>For the remote control (another phone or tablet on the same Wi-Fi controls the app; communication stays inside the local network) and to send problem reports.</dd>
+<dt>Notifications and background</dt><dd>To keep the sound playing with the screen off while you perform.</dd>
+<dt>Vibration</dt><dd>For haptic feedback on buttons.</dd>
+<dt>Files</dt><dd>Only the files you choose to import or export.</dd></dl></div></section><section id="en-6"><div class="n">06</div><div><h2>Purchases</h2><p>The app has a free version and a full version (“Pro”), unlocked by a monthly or yearly subscription or a one-time lifetime payment, made through Google Play’s payment system. Subscriptions renew automatically and can be canceled at any time on Google Play. The developer does not receive or store card or payment data. Google handles it under <a href="https://policies.google.com/privacy">Google’s Privacy Policy</a>.</p><p>To confirm that a purchase is legitimate, the app may use Google Play services such as purchase and app integrity verification.</p></div></section><section id="en-7"><div class="n">07</div><div><h2>Daily trial of the full version</h2><p>The free daily trial time is counted on the device itself. Nothing about this usage is sent.</p></div></section><section id="en-8"><div class="n">08</div><div><h2>Your rights (LGPD)</h2><p>You may request access to, correction of, or deletion of your data. What stays on your device, you control yourself. To request deletion of reports already sent, write to <a href="mailto:koid.support@gmail.com">koid.support@gmail.com</a>; if you have the report code (K-…), include it.</p></div></section><section id="en-9"><div class="n">09</div><div><h2>How to delete your data</h2><p>Uninstall the app or clear its data in Android settings. This erases everything stored on the device, including reports not yet sent.</p></div></section><section id="en-10"><div class="n">10</div><div><h2>Children</h2><p>The app is not directed to children under 13 and does not knowingly collect data from children.</p></div></section><section id="en-11"><div class="n">11</div><div><h2>Security</h2><p>Reports travel encrypted (HTTPS) and only the developer holds the key to read them. Keep your device up to date and use the remote control only on Wi-Fi networks you trust.</p></div></section><section id="en-12"><div class="n">12</div><div><h2>Changes to this policy</h2><p>We may update this policy. When that happens, the effective date at the top changes.</p></div></section><section id="en-13"><div class="n">13</div><div><h2>Contact</h2><p>Questions or requests: <a href="mailto:koid.support@gmail.com">koid.support@gmail.com</a>.</p></div></section>
+</article><article class="lang" lang="es" data-lang="es">
+<header class="hero"><p class="eyebrow"><span>Koid</span> · Política de Privacidad</p><h1>Política de Privacidad</h1><p class="meta">Koid para Android · Vigencia: 11 de diciembre de 2026</p></header>
+<aside class="resumo"><h3>En resumen</h3><ul><li><span class="k">Se queda en tu dispositivo</span><span>Live Sets, sonidos, grabaciones y ajustes. Nada de eso sale del teléfono.</span></li><li><span class="k">Va al soporte</span><span>Solo informes técnicos cuando la app falla. Nada personal, y puedes desactivarlo.</span></li><li><span class="k">Nunca</span><span>Anuncios, rastreo, registro, venta o intercambio de datos.</span></li></ul></aside>
+<nav class="toc"><h3>En esta página</h3><ol><li><a href="#es-1"><span class="n">01</span>Quién es el responsable</a></li><li><a href="#es-2"><span class="n">02</span>Tus datos se quedan en tu dispositivo</a></li><li><a href="#es-3"><span class="n">03</span>Informes de problemas</a></li><li><a href="#es-4"><span class="n">04</span>Lo que la app no hace</a></li><li><a href="#es-5"><span class="n">05</span>Permisos y para qué sirven</a></li><li><a href="#es-6"><span class="n">06</span>Compras</a></li><li><a href="#es-7"><span class="n">07</span>Prueba diaria de la versión completa</a></li><li><a href="#es-8"><span class="n">08</span>Tus derechos (LGPD)</a></li><li><a href="#es-9"><span class="n">09</span>Cómo borrar tus datos</a></li><li><a href="#es-10"><span class="n">10</span>Niños</a></li><li><a href="#es-11"><span class="n">11</span>Seguridad</a></li><li><a href="#es-12"><span class="n">12</span>Cambios en esta política</a></li><li><a href="#es-13"><span class="n">13</span>Contacto</a></li></ol></nav>
+<section id="es-1"><div class="n">01</div><div><h2>Quién es el responsable</h2><p>La app es mantenida por Manoel Moraldo de Macedo, responsable del tratamiento de los datos según la Ley General de Protección de Datos de Brasil (LGPD, Ley 13.709/2018). Contacto: <a href="mailto:koid.support@gmail.com">koid.support@gmail.com</a>.</p></div></section><section id="es-2"><div class="n">02</div><div><h2>Tus datos se quedan en tu dispositivo</h2><p>Los Live Sets, los sonidos importados, las grabaciones y los ajustes se guardan únicamente en tu teléfono o tableta. Nada de eso se envía al desarrollador.</p></div></section><section id="es-3"><div class="n">03</div><div><h2>Informes de problemas</h2><p>Cuando la app detecta una falla (un chasquido en el audio, un error, una nota trabada o un cierre inesperado), puede enviar sola un informe técnico al soporte. Sirve solo para encontrar y corregir el problema.</p>
+<p>El envío ocurre solo en momentos en que no estás tocando: al abrir la app, cuando pasa a segundo plano o en pantallas como Configuración. Nunca en medio de una canción.</p>
+<div class="tab2"><div><h4>El informe contiene</h4><ul>
+<li>modelo del dispositivo, versión de Android y de la app;</li>
+<li>el estado de la app en ese momento: Live Set, sonidos, volúmenes y ajustes;</li>
+<li>nombres de los teclados MIDI conectados;</li>
+<li>mediciones de rendimiento del audio y los registros técnicos de la propia app;</li>
+<li>un número aleatorio de la instalación, que agrupa informes del mismo dispositivo y no te identifica.</li></ul></div>
+<div><h4>El informe no contiene</h4><ul>
+<li>nombre, correo, teléfono ni cuenta;</li>
+<li>contactos, ubicación ni fotos;</li>
+<li>tus archivos de audio y grabaciones;</li>
+<li>lo que tocas.</li></ul></div></div>
+<p>Los informes se guardan en un servidor de Cloudflare, que presta el servicio de alojamiento y puede estar fuera de Brasil. No se comparten con nadie más y se borran automáticamente en un plazo de 12 meses.</p>
+<p><strong>Para desactivarlo:</strong> Configuración › Rendimiento › “Enviar informes de problemas”. En el mismo lugar, el botón “Enviar informe al soporte” envía un informe cuando quieras y muestra un código (por ejemplo, K-1F) para mencionarlo al contactar al soporte.</p></div></section><section id="es-4"><div class="n">04</div><div><h2>Lo que la app no hace</h2><p>No tiene anuncios, no usa herramientas de análisis o estadísticas de terceros, no hace rastreo y no vende ni comparte datos. Tampoco pide nombre, correo, cuenta ni registro.</p></div></section><section id="es-5"><div class="n">05</div><div><h2>Permisos y para qué sirven</h2><dl>
+<dt>Bluetooth</dt><dd>Para conectar teclados y controladores MIDI inalámbricos. En versiones antiguas de Android, el sistema también exige el permiso de Ubicación para buscar dispositivos Bluetooth. La app no usa ni guarda tu ubicación.</dd>
+<dt>Internet y Wi-Fi local</dt><dd>Para el control remoto (otro teléfono o tableta en la misma red Wi-Fi controla la app; la comunicación se queda en la red local) y para enviar los informes de problemas.</dd>
+<dt>Notificaciones y segundo plano</dt><dd>Para mantener el sonido con la pantalla apagada durante el uso en el escenario.</dd>
+<dt>Vibración</dt><dd>Para dar respuesta táctil en los botones.</dd>
+<dt>Archivos</dt><dd>Solo los archivos que tú eliges importar o exportar.</dd></dl></div></section><section id="es-6"><div class="n">06</div><div><h2>Compras</h2><p>La app tiene una versión gratuita y una versión completa (“Pro”), que se desbloquea con una suscripción mensual o anual o con un pago único de por vida, mediante el sistema de pagos de Google Play. Las suscripciones se renuevan automáticamente y se pueden cancelar en cualquier momento en Google Play. El desarrollador no recibe ni guarda datos de tarjeta o de pago. Esto lo gestiona Google, según la <a href="https://policies.google.com/privacy">política de privacidad de Google</a>.</p><p>Para confirmar que la compra es legítima, la app puede usar servicios de Google Play, como la verificación de compra y de integridad de la app.</p></div></section><section id="es-7"><div class="n">07</div><div><h2>Prueba diaria de la versión completa</h2><p>El tiempo de prueba gratuita por día se cuenta en el propio dispositivo. Nada sobre ese uso se envía.</p></div></section><section id="es-8"><div class="n">08</div><div><h2>Tus derechos (LGPD)</h2><p>Puedes solicitar acceso, corrección o eliminación de tus datos. Lo que queda en el dispositivo lo controlas tú. Para pedir la eliminación de informes ya enviados, escribe a <a href="mailto:koid.support@gmail.com">koid.support@gmail.com</a>; si tienes el código del informe (K-…), inclúyelo.</p></div></section><section id="es-9"><div class="n">09</div><div><h2>Cómo borrar tus datos</h2><p>Desinstala la app o borra sus datos en los ajustes de Android. Esto elimina todo lo guardado en el dispositivo, incluidos los informes aún no enviados.</p></div></section><section id="es-10"><div class="n">10</div><div><h2>Niños</h2><p>La app no está dirigida a menores de 13 años y no recopila datos de niños de forma consciente.</p></div></section><section id="es-11"><div class="n">11</div><div><h2>Seguridad</h2><p>Los informes viajan cifrados (HTTPS) y solo el desarrollador tiene la clave para leerlos. Mantén tu dispositivo actualizado y usa el control remoto solo en redes Wi-Fi de confianza.</p></div></section><section id="es-12"><div class="n">12</div><div><h2>Cambios en esta política</h2><p>Podemos actualizar esta política. Cuando eso ocurra, la fecha de vigencia de arriba cambiará.</p></div></section><section id="es-13"><div class="n">13</div><div><h2>Contacto</h2><p>Dudas o solicitudes: <a href="mailto:koid.support@gmail.com">koid.support@gmail.com</a>.</p></div></section>
+</article></main>
+<footer><div class="in"><img src="img/koid-assinatura-branco.svg" alt="KOID"><p><a href="mailto:koid.support@gmail.com">koid.support@gmail.com</a></p></div></footer>
+<script>
+(function(){
+  var langs=['pt','en','es'];
+  function set(c){
+    if(langs.indexOf(c)<0)c='pt';
+    document.querySelectorAll('.lang').forEach(function(a){a.classList.toggle('on',a.dataset.lang===c)});
+    document.querySelectorAll('.langs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.set===c)});
+    document.documentElement.lang=c==='pt'?'pt-BR':c;
+  }
+  var q=new URLSearchParams(location.search).get('lang');
+  var h=(location.hash.match(/^#(pt|en|es)/)||[])[1];
+  var n=(navigator.language||'pt').slice(0,2);
+  set(q||h||(langs.indexOf(n)>=0?n:'en'));
+  document.querySelectorAll('.langs button').forEach(function(b){b.onclick=function(){set(b.dataset.set);history.replaceState(null,'','?lang='+b.dataset.set)}});
+})();
+</script>
+<noscript><style>.lang{display:block}</style></noscript>
 </body>
 </html>
